@@ -1,0 +1,3 @@
+com\smartbank\wallet\controller\AdminWalletControllerTest.class
+com\smartbank\wallet\config\WalletAuthenticationFilterTest.class
+com\smartbank\wallet\service\WalletServiceTest.class

@@ -1,0 +1,3 @@
+com\smartbank\identity\service\JwtTokenProviderTest.class
+com\smartbank\identity\service\AuthServiceTest.class
+com\smartbank\identity\service\AdminUserServiceTest.class

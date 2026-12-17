@@ -1,0 +1,50 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: transaction-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smartbank_transaction
+    username: smartbank_user
+    password: smartbank_pass
+  kafka:
+    bootstrap-servers: localhost:9092
+  flyway:
+    enabled: true
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET_KEY}
+  expiration-ms: 86400000
+
+# AI Service endpoint (Fraud Detection)
+ai:
+  service:
+    url: http://ai-service:8000
+    timeout-ms: 3000
+
+services:
+  wallet:
+    url: ${WALLET_SERVICE_URL:http://wallet-service:8082}
+  accounting:
+    url: ${ACCOUNTING_SERVICE_URL:http://accounting-service:8084}
+internal:
+  service-token: ${INTERNAL_SERVICE_TOKEN:}
+  timeout-ms: 5000
+
+outbox:
+  poll-interval-ms: 1000
+
+payments:
+  webhook-secret: ${PAYMENT_WEBHOOK_SECRET:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

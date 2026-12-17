@@ -1,0 +1,40 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: wallet-service
+
+  datasource:
+    url: ${WALLET_DB_URL:jdbc:postgresql://localhost:5432/smartbank_wallet}
+    username: ${WALLET_DB_USERNAME:smartbank_user}
+    password: ${WALLET_DB_PASSWORD:smartbank_pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  kafka:
+    bootstrap-servers: localhost:9092
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET_KEY:}
+  expiration-ms: 86400000
+  refresh-expiration-ms: 604800000
+
+security:
+  internal-service-token: ${INTERNAL_SERVICE_TOKEN:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: never

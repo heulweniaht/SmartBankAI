@@ -1,0 +1,4 @@
+com\smartbank\shared\exception\ErrorResponse$ErrorResponseBuilder.class
+com\smartbank\shared\exception\GlobalExceptionHandler.class
+com\smartbank\shared\exception\ErrorResponse.class
+com\smartbank\shared\exception\BusinessException.class
